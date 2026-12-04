@@ -1,0 +1,21 @@
+{
+  "name": "Xbox Home - iPhone Launcher",
+  "short_name": "Xbox Home",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101510",
+  "theme_color": "#101510",
+  "description": "Dashboard de juegos personalizable para iPhone",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

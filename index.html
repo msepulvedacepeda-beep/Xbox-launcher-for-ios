@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101510">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Xbox Home">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Xbox Home</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><img class="xbox-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Xbox_Logo.svg" alt="Logotipo original de Xbox"><span>HOME</span></div>
+    <div class="top-meta"><span id="clock">--:--</span><span class="profile">●</span></div>
+  </header>
+  <main>
+    <section class="welcome">
+      <div><p class="eyebrow">TU ESPACIO DE JUEGO</p><h1>Juega a tu manera.</h1><p class="sub">Tus juegos y aplicaciones, en un solo lugar.</p></div>
+      <div class="status" id="padStatus"><i></i> Mando no conectado</div>
+    </section>
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-section="home">INICIO</button>
+      <button class="tab" data-section="games">MIS JUEGOS</button>
+      <button class="tab" data-section="apps">APLICACIONES</button>
+      <button class="tab" data-section="settings">AJUSTES</button>
+    </nav>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-copy"><span class="pill">XBOX HOME</span><h2>Todo listo<br>para jugar.</h2><p>Selecciona una tarjeta con tu mando o toca la pantalla.</p><button class="primary" data-go="games">Explorar juegos <b>›</b></button></div>
+        <div class="orb"><img class="orb-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Xbox_Logo.svg" alt="Xbox"></div>
+      </div>
+      <div class="section-heading"><h2>Acceso rápido</h2><span>PERSONALIZABLE</span></div>
+      <div class="tiles" id="homeTiles"></div>
+    </section>
+    <section id="games" class="page">
+      <div class="section-heading"><h2>Mis juegos</h2><button class="small-add" id="addGame">＋ Añadir</button></div>
+      <p class="hint">Añade páginas de juegos o servicios web. Los juegos instalados desde App Store se abren desde sus propios iconos de iOS.</p>
+      <div class="tiles" id="gameTiles"></div>
+    </section>
+    <section id="apps" class="page">
+      <div class="section-heading"><h2>Aplicaciones</h2><button class="small-add" id="addApp">＋ Añadir</button></div>
+      <p class="hint">Guarda accesos directos a páginas y servicios que uses.</p>
+      <div class="tiles" id="appTiles"></div>
+    </section>
+    <section id="settings" class="page">
+      <div class="section-heading"><h2>Mandos y ajustes</h2></div>
+      <div class="settings-card"><h3>GameSir Nova 2 Lite</h3><p id="controllerInfo">Conecta el mando por Bluetooth y pulsa cualquier botón para comprobar si Safari lo reconoce.</p><div class="controller-row"><span id="padName">Esperando mando…</span><span id="padButtons">0 botones</span></div><p class="hint">Controles: cruceta o joystick izquierdo para moverte · A para abrir · B para volver · LB/RB para cambiar de sección.</p></div>
+      <div class="settings-card"><h3>Instalar en iPhone</h3><p>En Safari, toca Compartir y elige «Añadir a pantalla de inicio». Abre Xbox Home desde el nuevo icono.</p></div>
+      <div class="settings-card"><h3>Administrar accesos</h3><p>Puedes añadir, editar o eliminar tarjetas desde Mis juegos y Aplicaciones.</p><button class="danger" id="reset">Restablecer tarjetas de ejemplo</button></div>
+    </section>
+  </main>
+  <footer><span>Xbox Home · Interfaz independiente</span><span id="focusHelp">A abrir · B volver · LB/RB secciones</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="tileDialog">
+  <form method="dialog" id="tileForm">
+    <h2 id="dialogTitle">Añadir acceso</h2>
+    <label>Nombre<input id="tileName" maxlength="30" required placeholder="Mi juego"></label>
+    <label>Dirección web<input id="tileUrl" type="url" required placeholder="https://…"></label>
+    <label>Icono (emoji)<input id="tileEmoji" maxlength="4" value="🎮"></label>
+    <label>Tipo<select id="tileType"><option value="games">Juego</option><option value="apps">Aplicación</option></select></label>
+    <div class="dialog-actions"><button class="secondary" value="cancel">Cancelar</button><button class="primary" id="saveTile" value="save">Guardar</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
